@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VintageEco | Moda con segunda vida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+<script src="js/funciones.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="top container">
+    <a class="logo" href="#inicio"><span class="mark">V</span><span>Vintage<strong>Eco</strong><small>MODA CON SEGUNDA VIDA</small></span></a>
+    <form id="search-form"><label class="sr" for="search">Buscar prendas</label><input id="search" placeholder="Buscar prendas..."><button aria-label="Buscar">⌕</button></form>
+    <button id="cart" class="cart">🛒 Carrito <b id="count">0</b></button>
+  </div>
+  <nav><div class="container nav">
+    <a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#personaliza">Personaliza</a><a href="#sostenibilidad">Sostenibilidad</a><a href="#contacto">Contacto</a>
+  </div></nav>
+</header>
+<main>
+<section id="inicio" class="hero">
+ <div class="container hero-content"><p class="eyebrow">VISTE CON HISTORIA · ELIGE CON CONCIENCIA</p>
+ <h1>La moda vuelve.<br><em>El planeta lo agradece.</em></h1>
+ <p>Encuentra prendas vintage únicas y crea piezas personalizadas que reflejen tu estilo.</p>
+ <a class="btn light" href="#catalogo">Explorar colección →</a> <a class="btn outline" href="#sostenibilidad">Nuestro propósito</a>
+ </div>
+</section>
+<section class="section container">
+ <p class="eyebrow">ENCUENTRA TU ESTILO</p><h2>Explora por categoría</h2>
+ <div class="categories">
+  <a href="#catalogo" data-cat="Camisas" class="category c1"><span>01</span><h3>Camisas</h3></a>
+  <a href="#catalogo" data-cat="Chaquetas" class="category c2"><span>02</span><h3>Chaquetas</h3></a>
+  <a href="#catalogo" data-cat="Pantalones" class="category c3"><span>03</span><h3>Pantalones</h3></a>
+  <a href="#catalogo" data-cat="Accesorios" class="category c4"><span>04</span><h3>Accesorios</h3></a>
+ </div>
+</section>
+<section id="catalogo" class="section catalog">
+ <div class="container">
+  <div class="heading"><div><p class="eyebrow">PIEZAS CON HISTORIA</p><h2>Favoritos de la colección</h2><p>Productos de ejemplo para la maqueta académica.</p></div>
+  <label>Filtrar <select id="filter"><option>Todas</option><option>Camisas</option><option>Chaquetas</option><option>Pantalones</option><option>Accesorios</option></select></label></div>
+  <div class="products" id="products">
+   <article class="product" data-name="camisa lino retro" data-cat="Camisas"><div class="photo p1"><span>VINTAGE</span><button class="fav" aria-label="Agregar camisa a favoritos">♡</button></div><div class="info"><small>CAMISAS</small><h3>Camisa Lino Retro</h3><b>$65.000</b><button class="add">Agregar al carrito +</button></div></article>
+   <article class="product" data-name="chaqueta denim clásica" data-cat="Chaquetas"><div class="photo p2"><span>SEGUNDA VIDA</span><button class="fav" aria-label="Agregar chaqueta a favoritos">♡</button></div><div class="info"><small>CHAQUETAS</small><h3>Chaqueta Denim Clásica</h3><b>$120.000</b><button class="add">Agregar al carrito +</button></div></article>
+   <article class="product" data-name="pantalón clásico" data-cat="Pantalones"><div class="photo p3"><span>EDICIÓN ÚNICA</span><button class="fav" aria-label="Agregar pantalón a favoritos">♡</button></div><div class="info"><small>PANTALONES</small><h3>Pantalón Clásico</h3><b>$80.000</b><button class="add">Agregar al carrito +</button></div></article>
+   <article class="product" data-name="bolso reutilizado" data-cat="Accesorios"><div class="photo p4"><span>REUTILIZADO</span><button class="fav" aria-label="Agregar bolso a favoritos">♡</button></div><div class="info"><small>ACCESORIOS</small><h3>Bolso Reutilizado</h3><b>$48.000</b><button class="add">Agregar al carrito +</button></div></article>
+  </div><p id="empty" hidden>No encontramos productos. Prueba otra búsqueda.</p>
+ </div>
+</section>
+<section id="personaliza" class="custom"><div class="container custom-inner"><div class="custom-image" role="img" aria-label="Ropa seleccionada para personalizar"></div><div><p class="eyebrow">TU ESTILO, TUS REGLAS</p><h2>Una prenda.<br><em>Tu propia historia.</em></h2><p>Personaliza una pieza vintage con colores, bordados o estampados que hablen de ti.</p><a class="btn dark" href="#contacto">Quiero personalizarla →</a></div></div></section>
+<section id="sostenibilidad" class="section container center"><p class="eyebrow">MODA MÁS CONSCIENTE</p><h2>Pequeñas elecciones, nuevas historias</h2><div class="values"><article><span>♻</span><h3>Reutilizar</h3><p>Dar una segunda vida a prendas seleccionadas.</p></article><article><span>✂</span><h3>Personalizar</h3><p>Transformar piezas para expresar tu estilo.</p></article><article><span>♡</span><h3>Elegir con intención</h3><p>Cuidar y aprovechar las prendas por más tiempo.</p></article></div></section>
+<section id="contacto" class="contact"><div class="container contact-inner"><div><p class="eyebrow">HABLEMOS</p><h2>¿Tienes una idea<br>en mente?</h2><p>Escríbenos para consultar por una prenda o compartir tu idea de personalización.</p><p>✉ hola@vintageeco.example</p></div>
+<form id="contact-form"><label for="name">Nombre</label><input id="name" required placeholder="Tu nombre"><label for="email">Correo electrónico</label><input id="email" type="email" required placeholder="tunombre@correo.com"><label for="message">Mensaje</label><textarea id="message" rows="4" required placeholder="Cuéntanos qué necesitas..."></textarea><button class="btn light">Enviar mensaje →</button><p id="feedback" role="status"></p></form></div></section>
+</main>
+<footer><div class="container foot"><a class="logo" href="#inicio"><span class="mark">V</span><span>Vintage<strong>Eco</strong><small>MODA CON SEGUNDA VIDA</small></span></a><p>Vestir con historia. Elegir con conciencia.</p><a href="#inicio">Volver arriba ↑</a></div><div class="container copyright">© 2026 VintageEco · Proyecto académico.</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
