@@ -18,5 +18,15 @@ function filterCards(){let shown=0;cards.forEach(card=>{const match=card.dataset
 document.querySelector('#search-form').addEventListener('submit',e=>{e.preventDefault();filterCards();document.querySelector('#catalogo').scrollIntoView({behavior:'smooth'})});
 search.addEventListener('input',filterCards);filter.addEventListener('change',filterCards);
 document.querySelectorAll('.category').forEach(a=>a.addEventListener('click',()=>{filter.value=a.dataset.cat;filterCards()}));
-document.querySelector('#cart').addEventListener('click',()=>notice(cart?`Tienes ${cart} artículo(s) en el carrito de demostración.`:'Tu carrito está vacío.'));
+
+document.querySelector('#cart').addEventListener('click',()=>{
+if(cart.length===0){
+notice('Tu carrito está vacío.');
+return;
+}
+let total=cart.reduce((sum,item)=>sum+item.price,0);
+let resumen=cart.map(item=>`${item.name} - $${item.price.toLocaleString('es-CO')}`).join(' | ');
+notice(`${resumen}. Total: $${total.toLocaleString('es-CO')}`);
+});
+
 document.querySelector('#contact-form').addEventListener('submit',e=>{e.preventDefault();document.querySelector('#feedback').textContent='¡Gracias! Este formulario es una demostración y no envía datos.';e.target.reset()});
