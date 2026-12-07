@@ -1,6 +1,6 @@
 const count = document.querySelector('#count');
 const toast = document.querySelector('#toast');
-let cart = 0, timer;
+let cart = [], timer;
 function notice(text){toast.textContent=text;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),2400)}
 document.querySelectorAll('.add').forEach(button=>button.addEventListener('click',()=>{cart++;count.textContent=cart;notice('Producto agregado al carrito de demostración.')}));
 document.querySelectorAll('.fav').forEach(button=>button.addEventListener('click',()=>{button.classList.toggle('selected');button.textContent=button.classList.contains('selected')?'♥':'♡';button.setAttribute('aria-pressed',button.classList.contains('selected'));notice(button.classList.contains('selected')?'Agregado a favoritos.':'Quitado de favoritos.')}));
