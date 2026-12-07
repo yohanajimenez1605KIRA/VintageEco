@@ -2,7 +2,16 @@ const count = document.querySelector('#count');
 const toast = document.querySelector('#toast');
 let cart = [], timer;
 function notice(text){toast.textContent=text;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),2400)}
-document.querySelectorAll('.add').forEach(button=>button.addEventListener('click',()=>{cart++;count.textContent=cart;notice('Producto agregado al carrito de demostración.')}));
+
+document.querySelectorAll('.add').forEach(button=>button.addEventListener('click',()=>{
+const product=button.closest('.product');
+const name=product.querySelector('h3').textContent;
+const price=Number(product.querySelector('.info b').textContent.replace(/\D/g,''));
+cart.push({name,price});
+count.textContent=cart.length;
+notice('¡Producto agregado al carrito!');
+}));
+
 document.querySelectorAll('.fav').forEach(button=>button.addEventListener('click',()=>{button.classList.toggle('selected');button.textContent=button.classList.contains('selected')?'♥':'♡';button.setAttribute('aria-pressed',button.classList.contains('selected'));notice(button.classList.contains('selected')?'Agregado a favoritos.':'Quitado de favoritos.')}));
 const search=document.querySelector('#search'), filter=document.querySelector('#filter'), cards=[...document.querySelectorAll('.product')], empty=document.querySelector('#empty');
 function filterCards(){let shown=0;cards.forEach(card=>{const match=card.dataset.name.includes(search.value.trim().toLocaleLowerCase('es'))&&(filter.value==='Todas'||filter.value===card.dataset.cat);card.hidden=!match;if(match)shown++});empty.hidden=shown>0}
