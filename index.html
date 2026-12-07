@@ -55,5 +55,15 @@
 <form id="contact-form"><label for="name">Nombre</label><input id="name" required placeholder="Tu nombre"><label for="email">Correo electrónico</label><input id="email" type="email" required placeholder="tunombre@correo.com"><label for="message">Mensaje</label><textarea id="message" rows="4" required placeholder="Cuéntanos qué necesitas..."></textarea><button class="btn light">Enviar mensaje →</button><p id="feedback" role="status"></p></form></div></section>
 </main>
 <footer><div class="container foot"><a class="logo" href="#inicio"><span class="mark">V</span><span>Vintage<strong>Eco</strong><small>MODA CON SEGUNDA VIDA</small></span></a><p>Vestir con historia. Elegir con conciencia.</p><a href="#inicio">Volver arriba ↑</a></div><div class="container copyright">© 2026 VintageEco · Proyecto académico.</div></footer>
+
+<div id="cart-modal" class="cart-modal" hidden>
+  <div class="cart-box">
+    <button id="close-cart" class="close-cart">×</button>
+    <h2>Mi carrito de compras</h2>
+    <div id="cart-items"></div>
+    <h3 id="cart-total">Total: $0</h3>
+    <button id="continue-shopping" class="btn dark">Seguir comprando</button>
+  </div>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 </body></html>
