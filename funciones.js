@@ -19,14 +19,53 @@ document.querySelector('#search-form').addEventListener('submit',e=>{e.preventDe
 search.addEventListener('input',filterCards);filter.addEventListener('change',filterCards);
 document.querySelectorAll('.category').forEach(a=>a.addEventListener('click',()=>{filter.value=a.dataset.cat;filterCards()}));
 
-document.querySelector('#cart').addEventListener('click',()=>{
-if(cart.length===0){
-notice('Tu carrito está vacío.');
-return;
+
+const modal = document.querySelector('#cart-modal');
+const cartItems = document.querySelector('#cart-items');
+const cartTotal = document.querySelector('#cart-total');
+
+function renderCart(){
+  cartItems.innerHTML = '';
+
+  cart.forEach((item,index)=>{
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+
+    row.innerHTML = `
+      <div>
+        <strong>${item.name}</strong>
+        <p>$${item.price.toLocaleString('es-CO')}</p>
+      </div>
+      <button class="remove-item" data-index="${index}">Eliminar</button>
+    `;
+
+    cartItems.appendChild(row);
+  });
+
+  const total = cart.reduce((sum,item)=>sum+item.price,0);
+  cartTotal.textContent = `Total: $${total.toLocaleString('es-CO')}`;
+  count.textContent = cart.length;
+
+  cartItems.querySelectorAll('.remove-item').forEach(button=>{
+    button.addEventListener('click',()=>{
+      cart.splice(Number(button.dataset.index),1);
+      renderCart();
+    });
+  });
 }
-let total=cart.reduce((sum,item)=>sum+item.price,0);
-let resumen=cart.map(item=>`${item.name} - $${item.price.toLocaleString('es-CO')}`).join(' | ');
-notice(`${resumen}. Total: $${total.toLocaleString('es-CO')}`);
+
+document.querySelector('#cart').addEventListener('click',()=>{
+  renderCart();
+  modal.hidden = false;
 });
+
+document.querySelector('#close-cart').addEventListener('click',()=>{
+  modal.hidden = true;
+});
+
+document.querySelector('#continue-shopping').addEventListener('click',()=>{
+  modal.hidden = true;
+});
+
 
 document.querySelector('#contact-form').addEventListener('submit',e=>{e.preventDefault();document.querySelector('#feedback').textContent='¡Gracias! Este formulario es una demostración y no envía datos.';e.target.reset()});
